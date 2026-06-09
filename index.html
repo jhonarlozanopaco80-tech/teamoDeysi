@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a0a;
+    color: #fff;
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* PANTALLA DEL POEMA */
+  #pantalla-poema {
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 500px;
+    animation: fadeIn 2s ease;
+  }
+
+  #pantalla-poema h2 {
+    color: #ff6b8a;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+
+  #pantalla-poema p {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #f5d0da;
+    font-style: italic;
+  }
+
+  #btn-continuar {
+    margin-top: 40px;
+    background: none;
+    border: 2px solid #ff6b8a;
+    color: #ff6b8a;
+    padding: 12px 35px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  #btn-continuar:hover { background: #ff6b8a; color: #fff; }
+
+  /* PANTALLA DE TARJETAS */
+  #pantalla-tarjetas {
+    display: none;
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .tarjeta {
+    background: linear-gradient(135deg, #2d0a1a, #4a1128);
+    border: 1px solid #ff6b8a55;
+    border-radius: 20px;
+    padding: 35px 30px;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .tarjeta p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #f5d0da;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  /* CORAZON */
+  .corazon-btn {
+    background: none;
+    border: none;
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: inline-block;
+    filter: drop-shadow(0 0 8px #ff4466);
+  }
+  .corazon-btn:hover { transform: scale(1.2); }
+  .corazon-btn.reventando { animation: reventar 0.5s ease forwards; }
+
+  .contador {
+    margin-top: 20px;
+    color: #ff6b8a88;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+
+  /* PANTALLA FINAL */
+  #pantalla-final {
+    display: none;
+    text-align: center;
+    padding: 40px 30px;
+    animation: fadeIn 1s ease;
+  }
+  #pantalla-final h1 { font-size: 2.5rem; color: #ff6b8a; margin-bottom: 20px; }
+  #pantalla-final p { color: #f5d0da; font-size: 1.1rem; }
+
+  /* PARTICULAS */
+  .particula {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: volar 1s ease-out forwards;
+    z-index: 999;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes reventar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.6); filter: drop-shadow(0 0 20px #ff0044); }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  @keyframes volar {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- POEMA -->
+<div id="pantalla-poema">
+  <h2>❤ Para ti, mi amor ❤</h2>
+  <p style="color:#ff6b8a; font-size:0.9rem; letter-spacing:2px; margin-bottom:5px;">De: Jhonar Lozano Paco</p>
+  <p style="color:#f5d0da; font-size:1rem; margin-bottom:25px;">Estoy demasiado feliz de que seas mi novia.<br>Te amo. Y ahora... esto es por qué te amo.</p>
+  <p>
+    No planeaba enamorarme tan deprisa,<br>
+    ni buscar en otros ojos mi lugar,<br>
+    pero apareciste con esa sonrisa<br>
+    y no me diste tiempo ni de pensar.<br><br>
+    Fue un flechazo rápido, sincero y profundo,<br>
+    y hoy no cambio este amor<br>
+    por nada en el mundo.
+  </p>
+  <button id="btn-continuar" onclick="mostrarTarjetas()">Continuar ❤</button>
+</div>
+
+<!-- TARJETAS -->
+<div id="pantalla-tarjetas">
+  <div class="tarjeta">
+    <p id="texto-tarjeta"></p>
+    <div style="color:#ff6b8a; font-size:0.95rem; letter-spacing:1px; margin-bottom:10px;">Presiona el corazón, Deysi 💕</div>
+    <button class="corazon-btn" id="corazon" onclick="siguienteTarjeta()">❤️</button>
+    <div class="contador" id="contador"></div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="pantalla-final">
+  <h1>❤️</h1>
+  <p style="font-size:1.4rem; color:#ff6b8a; margin-bottom:15px;">Te amo</p>
+  <p>Gracias por existir y por ser exactamente como eres.</p>
+</div>
+
+<script>
+  const frases = [
+    "Te amo porque tu alegría ilumina mis días y tienes la capacidad de hacer sonreír incluso en los momentos más difíciles.",
+    "Te amo porque eres una mujer trabajadora que lucha por sus sueños y nunca se rinde ante los obstáculos.",
+    "Te amo porque cada uno de tus logros demuestra la gran persona que eres y la fuerza que llevas dentro.",
+    "Te amo porque tu belleza va más allá de lo que ven los ojos; está en tu corazón, en tu forma de ser y en cómo tratas a los demás.",
+    "Te amo porque tienes el alma de una triunfadora, siempre avanzando con valentía, confianza y determinación.",
+    "Te amo porque eres una diva en el mejor sentido de la palabra: auténtica, elegante, segura de ti misma y capaz de destacar donde quiera que estés.",
+    "Te amo porque contigo descubrí que una persona puede ser hermosa, fuerte, inteligente, divertida y extraordinaria al mismo tiempo."
+  ];
+
+  let actual = 0;
+
+  function mostrarTarjetas() {
+    document.getElementById('pantalla-poema').style.display = 'none';
+    document.getElementById('pantalla-tarjetas').style.display = 'block';
+    actualizarTarjeta();
+  }
+
+  function actualizarTarjeta() {
+    document.getElementById('texto-tarjeta').textContent = frases[actual];
+    document.getElementById('contador').textContent = (actual + 1) + ' / ' + frases.length;
+    const corazon = document.getElementById('corazon');
+    corazon.textContent = '❤️';
+    corazon.classList.remove('reventando');
+    corazon.style.opacity = '1';
+    corazon.style.transform = 'scale(1)';
+  }
+
+  function siguienteTarjeta() {
+    const corazon = document.getElementById('corazon');
+    corazon.classList.add('reventando');
+    lanzarParticulas(corazon);
+
+    setTimeout(() => {
+      actual++;
+      if (actual < frases.length) {
+        actualizarTarjeta();
+      } else {
+        document.getElementById('pantalla-tarjetas').style.display = 'none';
+        document.getElementById('pantalla-final').style.display = 'block';
+        lanzarConfetti();
+      }
+    }, 500);
+  }
+
+  function lanzarParticulas(origen) {
+    const rect = origen.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const emojis = ['❤️','💕','💖','💗','💓'];
+
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('div');
+      p.className = 'particula';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      const angle = (Math.random() * 360) * Math.PI / 180;
+      const dist = 80 + Math.random() * 100;
+      p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1000);
+    }
+  }
+
+  function lanzarConfetti() {
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'particula';
+        p.textContent = ['❤️','💖','💕','✨','🌹'][Math.floor(Math.random() * 5)];
+        p.style.left = Math.random() * window.innerWidth + 'px';
+        p.style.top = Math.random() * window.innerHeight + 'px';
+        p.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+        p.style.setProperty('--dy', (Math.random() - 0.5) * 200 + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+      }, i * 100);
+    }
+  }
+</script>
+</body>
+</html>
